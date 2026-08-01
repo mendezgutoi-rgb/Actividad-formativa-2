@@ -1,42 +1,49 @@
-/**
- * Clase que representa un Producto en el sistema de gestión.
- * Cumple con los conceptos de POO: Atributos, Constructor y Métodos.
- */
-public class Producto {
-    // Atributos de la clase (encapsulados con private)
+public abstract class Producto {
     private String nombre;
     private double precio;
-    private int cantidadStock;
+    private int stock;
 
-    // Constructor: Permite inicializar los objetos con sus datos
-    public Producto(String nombre, double precio, int cantidadStock) {
+    public Producto(String nombre, double precio, int stock) {
         this.nombre = nombre;
         this.precio = precio;
-        this.cantidadStock = cantidadStock;
+        this.stock = stock;
     }
 
-    // Método para mostrar la información del producto
-    public void mostrarDetalles() {
-        System.out.println("Producto: " + nombre + " | Precio: $" + precio + " | Stock: " + cantidadStock + " unidades.");
-    }
+    // Método abstracto que las subclases están obligadas a implementar
+    public abstract void mostrarDetalles();
 
-    // Método para simular una venta (reduce el stock)
-    public void realizarVenta(int cantidad) {
-        if (cantidad <= cantidadStock) {
-            cantidadStock -= cantidad; // Resta la cantidad vendida
-            System.out.println("Venta exitosa de " + cantidad + " unidades de " + nombre);
+    // Método para reducir el stock al vender
+    public void vender(int cantidad) {
+        if (cantidad <= stock) {
+            stock -= cantidad;
+            System.out.println("Venta realizada: " + cantidad + " unidad(es) de " + nombre);
         } else {
-            System.out.println("Error: No hay suficiente stock de " + nombre);
+            System.out.println("Stock insuficiente para " + nombre);
         }
     }
 
-    // Métodos Getters y Setters (Para acceder y modificar los atributos de forma segura)
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    // Getters y Setters
+    public String getNombre() {
+        return nombre;
+    }
 
-    public double getPrecio() { return precio; }
-    public void setPrecio(double precio) { this.precio = precio; }
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-    public int getCantidadStock() { return cantidadStock; }
-    public void setCantidadStock(int cantidadStock) { this.cantidadStock = cantidadStock; }
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        this.precio = precio;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
 }
