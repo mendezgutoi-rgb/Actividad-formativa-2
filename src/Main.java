@@ -1,28 +1,40 @@
-/**
- * Clase principal que ejecuta la aplicación.
- * Aquí se instancian los objetos y se prueban sus métodos.
- */
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== SISTEMA DE GESTIÓN DE PRODUCTOS ===");
+        System.out.println("=== SISTEMA DE GESTIÓN DE INVENTARIOS ===\n");
 
-        // Instanciación de objetos a partir de la clase Producto (Uso de constructores)
-        Producto producto1 = new Producto("Laptop Dell", 15000.0, 10);
-        Producto producto2 = new Producto("Mouse Óptico", 350.0, 50);
+        // Creación del inventario (Lista de Productos)
+        ArrayList<Producto> inventario = new ArrayList<>();
 
-        // Uso de métodos para mostrar la información inicial
-        System.out.println("\n--- Inventario Inicial ---");
-        producto1.mostrarDetalles();
-        producto2.mostrarDetalles();
+        // Creamos una Laptop y un Alimento
+        Laptop laptop1 = new Laptop("Laptop Dell", 15000.0, 5);
+        Alimento alimento1 = new Alimento("Manzana Verde", 25.0, 100, "2026-12-31");
 
-        // Simulación de operaciones (Llamada a métodos)
-        System.out.println("\n--- Procesando Ventas ---");
-        producto1.realizarVenta(2); // Vendemos 2 laptops
-        producto2.realizarVenta(5); // Vendemos 5 mouses
+        // Agregamos los productos al inventario
+        inventario.add(laptop1);
+        inventario.add(alimento1);
 
-        // Mostrar inventario actualizado para comprobar que el código funciona
-        System.out.println("\n--- Inventario Actualizado ---");
-        producto1.mostrarDetalles();
-        producto2.mostrarDetalles();
+        // Mostrar inventario inicial (Demostración de Polimorfismo)
+        System.out.println("--- Inventario Inicial ---");
+        for (Producto p : inventario) {
+            p.mostrarDetalles();
+        }
+
+        // Aplicar un descuento usando la Interfaz Descontable
+        System.out.println("\n--- Aplicando Oferta Especial ---");
+        System.out.println("Precio anterior de " + alimento1.getNombre() + ": $" + alimento1.getPrecio());
+        alimento1.aplicarDescuento(10.0); // 10% de descuento
+        System.out.println("Precio con 10% de descuento: $" + alimento1.getPrecio());
+
+        // Procesar una venta
+        System.out.println("\n--- Procesando Venta ---");
+        laptop1.vender(2);
+
+        // Inventario final actualizado
+        System.out.println("\n--- Inventario Final Actualizado ---");
+        for (Producto p : inventario) {
+            p.mostrarDetalles();
+        }
     }
 }
